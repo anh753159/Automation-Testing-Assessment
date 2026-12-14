@@ -1,0 +1,40 @@
+{
+  "name": "automation-testing-assessment",
+  "version": "1.0.0",
+  "description": "WebdriverIO TypeScript automation framework for the DemoQA Practice Form",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "wdio run ./wdio.conf.ts",
+    "test:smoke": "wdio run ./wdio.conf.ts --suite smoke",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" \"wdio.conf.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{ts,json,js}\"",
+    "report": "allure generate ./artifacts/allure-results --clean -o ./artifacts/allure-report",
+    "report:open": "allure open ./artifacts/allure-report",
+    "test:smoke:report": "npm run test:smoke & npm run report",
+    "test:report": "npm test & npm run report"
+  },
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "@wdio/allure-reporter": "^10.2.0",
+    "@wdio/globals": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "allure-commandline": "^2.46.2",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "webdriverio": "^10.2.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+artifacts/allure-results/
+artifacts/allure-report/
+artifacts/screenshots/
+.env
+*.log
