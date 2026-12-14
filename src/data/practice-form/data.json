@@ -1,0 +1,46 @@
+{
+  "valid": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "gender": "Male",
+      "mobile": "0912345678",
+      "dateOfBirth": "14 Dec 2026",
+      "subjects": ["Maths", "English"],
+      "hobbies": ["Sports", "Reading"],
+      "picturePath": "assets/student-picture.txt",
+      "currentAddress": "123 Demo Street, Automation City",
+      "state": "NCR",
+      "city": "Delhi"
+    },
+    {
+      "firstName": "Anna",
+      "lastName": "Smith",
+      "email": "anna.smith@example.com",
+      "gender": "Female",
+      "mobile": "0987654321",
+      "dateOfBirth": "15 Jan 2027",
+      "subjects": ["Physics", "Chemistry"],
+      "hobbies": ["Reading", "Music"],
+      "picturePath": "assets/student-picture.txt",
+      "currentAddress": "456 Parallel Street",
+      "state": "Uttar Pradesh",
+      "city": "Lucknow"
+    },
+    {
+      "firstName": "Alex",
+      "lastName": "Nguyen",
+      "email": "alex.nguyen@example.com",
+      "gender": "Other",
+      "mobile": "0901234567",
+      "dateOfBirth": "16 Mar 2027",
+      "subjects": ["Computer Science", "English"],
+      "hobbies": ["Sports", "Music"],
+      "picturePath": "assets/student-picture.txt",
+      "currentAddress": "789 Parallel Avenue",
+      "state": "Haryana",
+      "city": "Panipat"
+    }
+  ]
+}
