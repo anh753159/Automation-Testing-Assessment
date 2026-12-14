@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { browser } from '@wdio/globals';
 import allure from '@wdio/allure-reporter';
+import type { Frameworks } from '@wdio/types';
 import { loadEnvironment } from './src/config/env/environment.js';
 
 const environment = loadEnvironment();
@@ -53,7 +54,11 @@ export const config: WebdriverIO.Config = {
     });
   },
   // Capture failure evidence once per test and attach it to Allure plus artifacts/screenshots.
-  afterTest: async (_test, _context, { error, passed }) => {
+  afterTest: async (
+    _test: Frameworks.Test,
+    _context: unknown,
+    { error, passed }: Frameworks.TestResult
+  ) => {
     if (!passed) {
       const screenshotDir = 'artifacts/screenshots';
       if (!existsSync(screenshotDir)) mkdirSync(screenshotDir, { recursive: true });
