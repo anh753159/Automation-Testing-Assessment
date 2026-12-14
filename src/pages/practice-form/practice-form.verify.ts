@@ -4,6 +4,7 @@ import type { PracticeFormData } from '../../types/practice-form.types.js';
 import { TestLogger } from '../../core/logger/test.logger.js';
 import type { PracticeFormPage } from './practice-form.page.js';
 
+/** Verifies that an invalid or empty mobile number shows the expected browser validation state. */
 export async function verifyMobileValidation(
   practiceForm: PracticeFormPage
 ): Promise<void> {
@@ -38,6 +39,7 @@ export async function verifyMobileValidation(
   });
 }
 
+/** Verifies the success modal and every submitted value shown in the result table. */
 export async function verifySubmissionTable(
   practiceForm: PracticeFormPage,
   data: PracticeFormData
@@ -80,6 +82,7 @@ export async function verifySubmissionTable(
     await verifyValue('Address', data.currentAddress);
     await verifyValue('State and City', `${data.state} ${data.city}`);
 
+    /** Reads one submission-table row and compares its value with the expected test data. */
     async function verifyValue(label: string, expected: string): Promise<void> {
       const actual = await practiceForm.successModal.getSubmissionValue(label);
       TestLogger.verification(label, expected, actual);

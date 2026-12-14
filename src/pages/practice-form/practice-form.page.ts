@@ -15,16 +15,19 @@ export class PracticeFormPage extends BasePage {
     super(baseUrl);
   }
 
+  /** Opens the Practice Form route and waits for the page to finish loading. */
   async open(): Promise<void> {
     await TestLogger.step('Open Practice Form page', async () => {
       await super.open(routes.practiceForm);
     });
   }
 
+  /** Checks whether the submission success modal is currently visible. */
   async isSuccessModalDisplayed(timeout?: number): Promise<boolean> {
     return this.isDisplayed(modalLocators.root(), timeout);
   }
 
+  /** Returns the title text displayed in the submission success modal. */
   async getSuccessModalTitle(timeout?: number): Promise<string> {
     return this.getText(
       modalLocators.title(),
@@ -33,11 +36,13 @@ export class PracticeFormPage extends BasePage {
     );
   }
 
+  /** Waits for the Practice Form heading and reports whether it is displayed. */
   async isFormTitleDisplayed(): Promise<boolean> {
     await WaitUtil.forDisplayed(practiceFormLocators.formTitle(), 'Practice Form title');
     return practiceFormLocators.formTitle().isDisplayed();
   }
 
+  /** Fills all available Practice Form fields with the supplied test data. */
   async fillForm(data: PracticeFormData): Promise<void> {
     TestLogger.action(`Fill Practice Form for ${data.firstName} ${data.lastName}`);
     await this.setValue(practiceFormLocators.firstName(), data.firstName, 'first name input');
@@ -92,12 +97,14 @@ export class PracticeFormPage extends BasePage {
     );
   }
 
+  /** Clicks the form Submit button. */
   async submit(): Promise<void> {
     await TestLogger.step('Submit Practice Form', async () => {
       await this.click(practiceFormLocators.submitButton(), 'Submit button');
     });
   }
 
+  /** Reads mobile validation state for invalid, empty, border, and CSS assertions. */
   async getMobileValidationState(): Promise<{
     readonly isInvalid: boolean;
     readonly isEmpty: boolean;
@@ -122,6 +129,7 @@ export class PracticeFormPage extends BasePage {
     }, '#userNumber');
   }
 
+  /** Checks whether the mobile number field matches the browser's :invalid selector. */
   async isMobileInvalid(): Promise<boolean> {
     await WaitUtil.forDisplayed(practiceFormLocators.mobile(), 'mobile number input');
     return browser.execute((selector: string) => {
@@ -130,7 +138,7 @@ export class PracticeFormPage extends BasePage {
     }, '#userNumber');
   }
 
-  // React-Select options can be intercepted by overlays, so type the option and press Enter.
+  /** Selects a React-Select option by typing its text and pressing Enter to bypass overlays. */
   private async selectDropdownOption(
     _option: ChainablePromiseElement,
     _description: string,
@@ -147,6 +155,7 @@ export class PracticeFormPage extends BasePage {
     await browser.keys('Enter');
   }
 
+  /** Scrolls to a React-Select dropdown and focuses its internal text input. */
   private async openDropdown(
     dropdown: ChainablePromiseElement,
     description: string,
@@ -161,7 +170,7 @@ export class PracticeFormPage extends BasePage {
     }, dropdownId);
   }
 
-  // Select the React date picker through month/year dropdowns and the visible day element.
+  /** Selects the date of birth through month, year, and day picker controls. */
   private async selectDateOfBirth(dateOfBirth: string): Promise<void> {
     const dateMatch = /^([0-9]+) ([A-Za-z]+) ([0-9]+)$/.exec(dateOfBirth);
     if (!dateMatch) {
@@ -178,6 +187,7 @@ export class PracticeFormPage extends BasePage {
     await this.click(practiceFormLocators.dateDay(day), `date day ${day}`);
   }
 
+  /** Converts abbreviated month names into the text expected by the date picker. */
   private fullMonthName(month: string): string {
     const monthNames: Record<string, string> = {
       Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April',
@@ -188,10 +198,12 @@ export class PracticeFormPage extends BasePage {
     return monthNames[month] ?? month;
   }
 
+  /** Maps a gender text value to DemoQA's radio input index. */
   private genderIndex(gender: PracticeFormData['gender']): number {
     return gender === 'Male' ? 1 : gender === 'Female' ? 2 : 3;
   }
 
+  /** Maps a hobby text value to DemoQA's checkbox input index. */
   private hobbyIndex(hobby: PracticeFormData['hobbies'][number]): number {
     return hobby === 'Sports' ? 1 : hobby === 'Reading' ? 2 : 3;
   }
